@@ -26,6 +26,7 @@ export default function Home() {
 
     const fetchContents = async () => {
         try {
+            if (!supabase) return;
             setLoading(true);
             let query = supabase
                 .from('contents')
@@ -164,7 +165,7 @@ export default function Home() {
                                                 <img src={content.creator.avatar_url} alt="Avatar" className="w-full h-full object-cover" />
                                             ) : (
                                                 <div className="w-full h-full flex items-center justify-center text-[8px] font-bold text-gray-500">
-                                                    {content.creator?.username?.substring(0, 1).toUpperCase() || '?'}
+                                                    {content.creator?.username?.substring(0, 1)?.toUpperCase() || '?'}
                                                 </div>
                                             )}
                                         </div>

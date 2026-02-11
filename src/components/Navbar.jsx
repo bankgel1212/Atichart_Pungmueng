@@ -9,6 +9,7 @@ export default function Navbar() {
     const navigate = useNavigate();
 
     useEffect(() => {
+        if (!supabase) return;
         supabase.auth.getSession().then(({ data: { session } }) => {
             setUser(session?.user ?? null);
             if (session?.user) fetchProfile(session.user.id);
