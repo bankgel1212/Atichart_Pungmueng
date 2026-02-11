@@ -21,6 +21,7 @@ export default function SearchPage() {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
+        if (!supabase) return;
         fetchContents();
     }, [category, initialQuery]); // Re-fetch when category or URL query changes
 

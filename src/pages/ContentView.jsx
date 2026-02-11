@@ -20,22 +20,21 @@ export default function ContentView() {
 
 
     useEffect(() => {
-        if (content && content.media_url) {
-            try {
-                const url = new URL(content.media_url);
-                const pathParts = url.pathname.split('/content-media/');
-                if (pathParts.length > 1) {
-                    const path = pathParts[1];
-                    supabase.storage
-                        .from('content-media')
-                        .createSignedUrl(path, 3600)
-                        .then(({ data }) => {
-                            if (data?.signedUrl) setSignedUrl(data.signedUrl);
-                        });
-                }
-            } catch (e) {
-                console.error("Error parsing URL for signed URL", e);
+        if (!supabase || !content || !content.media_url) return;
+        try {
+            const url = new URL(content.media_url);
+            const pathParts = url.pathname.split('/content-media/');
+            if (pathParts.length > 1) {
+                const path = pathParts[1];
+                supabase.storage
+                    .from('content-media')
+                    .createSignedUrl(path, 3600)
+                    .then(({ data }) => {
+                        if (data?.signedUrl) setSignedUrl(data.signedUrl);
+                    });
             }
+        } catch (e) {
+            console.error("Error parsing URL for signed URL", e);
         }
     }, [content]);
 
@@ -71,6 +70,10 @@ export default function ContentView() {
                 .single();
 
             if (error) throw error;
+            if (!supabase) {
+                setLoading(false);
+                return;
+            }
             setContent(data);
 
             // Fetch creator details
